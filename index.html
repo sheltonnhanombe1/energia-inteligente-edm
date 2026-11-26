@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energia inteligente EDM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+      <div class="logo">
+       <h2>Energia Inteligente <span>EDM</span></h2>
+      </div>
+      <nav>
+          <a href="index.html">Inicio</a>
+          <a href="#simulador">Simulador</a>
+          <a href="#Comparador">Comparador</a>
+          <a href="aprender.html">Aprender sobre Energia</a>
+    </nav>
+</header>
+<main>
+    <section class="secao-principal">
+      <div class="conteudo-principal">
+        <h1>Descubra como economizar energia. Saiba quanto pode economizar sua energia.</h1>
+        <p>Simule o consumo das suas lampadas, compare tecnologias e descubra oportunidades para reduz os seus gastos com energia</p>
+        <a href="#opcoes" class="btn-simular">Comecar simulacao</a>
+      </div>
+    </section>
+    <section id="opcoes-simulacao" class="opcoes-simulacao">
+       <h2>O que deseja fazer</h2>
+       <div class="cartoes-opcoes">
+         <div class="cartao">
+           <h3>&#128161 Simular consumo</h3>
+           <p>Calcule o consumo de energia das suas lampadas e descubra quantos gastas.</p>
+           <a href="#simulador">Comecar</a>
+         </div>
+         <div class="cartao">
+            <h3>&#128161 Comparar lampadas</h3>
+            <p>lampadas incandescentes, fluorescentes e LEDs</p>
+            <a href="#comparar">Comparar agora</a>
+         </div>
+       </div>
+    </section>
+    <section class="tecnologias-lampadas" id="tecnologias">
+      <h2>Conheca as tecnologias de iluminacao</h2>
+    </section>
+    <div class="lista-tecnologias">
+
+    <article class="tecnologia">
+      <img src="imagem/incandescente.png" alt="Lâmpada incandescente">
+        <h3>&#128161 Lâmpada incandescente</h3>
+        <p>Transforma energia elétrica em luz através do aquecimento de um filamento.</p>
+    </article>
+
+    <article class="tecnologia">
+      <img src="imagem/lampada_fluorescente.png" alt="">
+        <h3>&#128161 Lâmpada fluorescente</h3>
+        <p>Utiliza um processo de descarga elétrica num gás para produzir luz.</p>
+    </article>
+
+    <article class="tecnologia">
+      <img src="imagem/led.png" alt="">
+        <h3>&#9889 Lâmpada LED</h3>
+        <p>Utiliza díodos emissores de luz e apresenta elevada eficiência energética.</p>
+    </article>
+</div>
+<section class="simulador" id="simulador">
+   <h2>Simulador de consumo de energia</h2>
+   <p>Registe as suas lampadas e descubra quanto consome.</p>
+   <div class="formulario-lampada">
+
+    <label for="tipo-lampada">Tipo de lâmpada</label>
+    <select id="tipo-lampada">
+        <option value="incandescente">Incandescente</option>
+        <option value="fluorescente">Fluorescente</option>
+        <option value="led">LED</option>
+    </select>
+
+    <label for="potencia">Potência (W)</label>
+    <input type="number" id="potencia" placeholder="Ex: 10">
+
+    <label for="quantidade">Quantidade</label>
+    <input type="number" id="quantidade" placeholder="Ex: 3">
+
+    <label for="horas">Horas de utilização por dia</label>
+    <input type="number" id="horas" placeholder="Ex: 8">
+
+    <button type="button" id="adicionar-lampada">
+        Adicionar lâmpada
+    </button>
+
+</div>
+<div class="lista-lampadas">
+   <h3>Lampadas adicionadas</h3>
+   <ul id="itens-lampadas">
+     <!--lampadas-->
+   </ul>
+</div>
+<div class="dados-consumo">
+
+    <label for="dias-mes">Dias de utilização por mês</label>
+    <input type="number" id="dias-mes" value="30">
+
+    <label for="tarifa">Tarifa de energia (MT/kWh)</label>
+    <input type="number" id="tarifa" value="8.44" step="0.01" placeholder="Introduza a tarifa" readonly>
+
+</div>
+<div class="area-consumo">
+   <button type="button" id="calcular-consumo">calcular-consumo</button>
+</div>
+<div class="resultados" id="resultados">
+
+    <h3>Resultados da simulação</h3>
+
+    <p>Consumo diário: <span id="consumo-diario">0 kWh</span></p>
+
+    <p>Consumo mensal: <span id="consumo-mensal">0 kWh</span></p>
+    <p>Consumo incandescente: <span id="comparacao-incandescente">0 kWh</span></p>
+    
+    <p>Consumo fluorescente: <span id="comparacao-fluorescente">0 kWh</span></p>
+    
+    <p>Consumo LED: <span id="comparacao-led">0 kWh</span></p>
+    <p>Economia de energia com LED: <span id="economia-led">0 kwh</span></p>
+    <p>Economia financeira com LED: <span id="economia-financeira">0 mt</span></p>
+    <p class="custo-destaque">Custo mensal estimado: <span id="custo-mensal">0 MT</span></p>
+</div>
+<div class="grafico-consumo">
+    <h3>Comparação visual do consumo</h3>
+
+    <div class="linha-grafico">
+        <p>Incandescente</p>
+        <div class="trilho">
+            <div id="barra-incandescente" class="barra"></div>
+        </div>
+    </div>
+
+    <div class="linha-grafico">
+        <p>Fluorescente</p>
+        <div class="trilho">
+            <div id="barra-fluorescente" class="barra"></div>
+        </div>
+    </div>
+
+    <div class="linha-grafico">
+        <p>LED</p>
+        <div class="trilho">
+            <div id="barra-led" class="barra"></div>
+        </div>
+    </div>
+</div>
+</section>
+</main>
+  <footer class="rodape">
+
+    <div class="conteudo-rodape">
+
+        <div class="sobre-rodape">
+            <h2>Energia Inteligente <span>EDM</span></h2>
+            <p>Descubra quanto consome. Saiba quanto pode economizar.</p>
+        </div>
+
+        <div class="links-rodape">
+            <h3>Links rápidos</h3>
+            <a href="index.html">Início</a>
+            <a href="#opcoes-simulacao">Simulador</a>
+            <a href="#tecnologias">Tecnologias</a>
+        </div>
+        <div class="desenvolvedor-rodape">
+          <h3>Desenvolvedor</h3>
+          <p>Desenvolvido por: Chelton Albino Nhanombe</p>
+          <p>Desenvolvedor Web</p>
+        </div>
+        <div class="contactos-rodape">
+          <h3>Contactos</h3>
+          <p>Whatsapp: link</p>
+          <p>Email:link</p>
+          <h3>Redes sociais</h3>
+          <p>Facebook</p>
+          <p>Instagram</p>
+          <p>Github</p>
+        </div>
+
+    </div>
+
+    <div class="fim-rodape">
+        <p>&copy; 2026 Energia Inteligente EDM. Todos os direitos reservados.</p>
+    </div>
+
+</footer>
+   <script src="script.js"></script> 
+</body>
+</html>
